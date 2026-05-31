@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saucisse Burkina - Commandez ici!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background: linear-gradient(135deg, #d42929 0%, #ff6b35 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .menu {
+            padding: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #fff5f0;
+            border-radius: 12px;
+            border: 2px solid #ffe0d0;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            border-color: #ff6b35;
+            transform: translateX(5px);
+        }
+
+        .item-info h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            color: #d42929;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #d42929;
+            color: white;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #ff6b35;
+            transform: scale(1.1);
+        }
+
+        .qty-display {
+            font-size: 20px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-section {
+            background: #f8f8f8;
+            padding: 20px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .cart-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-items {
+            min-height: 50px;
+            margin-bottom: 15px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            margin: 5px 0;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .cart-item-name {
+            flex: 1;
+        }
+
+        .cart-item-qty {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        .cart-item-price {
+            color: #d42929;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: linear-gradient(135deg, #d42929 0%, #ff6b35 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 18px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .order-btn:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .order-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .whatsapp-icon {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌭 SAUCISSE BURKINA</h1>
+            <p class="subtitle">Commandez vos saucisses preferées!</p>
+        </header>
+
+        <div class="menu" id="menu">
+            <!-- Menu items will be generated by JavaScript -->
+        </div>
+
+        <div class="cart-section">
+            <div class="cart-title">
+                🛒 Mon Panier
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="cart-empty">Votre panier est vide</div>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">0 fcfa</span>
+            </div>
+            <button class="order-btn" id="order-btn" onclick="orderOnWhatsApp()" disabled>
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="white">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.298-.297-1.164-1.096-2.22-2.236-.949-.848-1.586-1.902-1.773-2.227-.188-.326-.02-.5.143-.663.164-.163.347-.395.521-.595.173-.199.231-.347.347-.52.115-.173.173-.298.347-.447.174-.149.347-.173.52-.173.297 0 .595.074.906.223.311.149.596.397.859.595.263.198.564.223.814.148.297-.099.596-.248.856-.397.261-.149.522-.297.856-.495.174-.099.347-.149.496-.149.149 0 .347.074.496.149.149.149.297.347.446.521.149.174.223.347.372.521.149.149.297.347.496.595.198.248.297.595.248.926-.049.331-.149.685-.372.991-.223.306-.595.595-1.037.793-.447.198-1.096.694-1.562 1.115-.464.42-.743.595-.991.794-.248.198-.516.223-.767.149-.248-.074-.743-.372-.976-.743-.233-.372-.595-.595-1.037-.793-.442-.198-.92-.273-1.28-.297-.372-.025-.743-.025-1.096.025-.352.049-.743.173-1.137.372-.394.198-.815.496-1.096 1.056-.281.56-.174 1.282.025 1.78.198.496.595 1.056.991 1.392.396.335.793.421 1.096.421.302 0 .595-.025.856-.074.261-.049.595-.173.906-.397.311-.224.595-.595.743-.991.149-.396.149-.793.124-1.137-.025-.347-.099-.685-.173-1.011-.074-.326-.124-.595-.124-.793 0-.198.074-.421.124-.595.049-.173.124-.347.198-.521.074-.173.149-.347.247-.521.099-.173.173-.372.272-.595.099-.224.149-.42.149-.595 0-.173-.074-.347-.124-.521-.049-.173-.124-.347-.198-.521-.074-.173-.173-.347-.272-.521-.099-.173-.223-.347-.371-.521-.149-.173-.322-.347-.495-.521-.173-.173-.371-.347-.595-.521-.224-.173-.446-.347-.669-.496-.224-.149-.469-.298-.743-.421-.273-.124-.546-.173-.818-.173-.273 0-.595.049-.926.124-.33.074-.793.272-1.137.596-.347.322-.595.595-.718.772-.124.173-.173.347-.173.521 0 .173.074.347.198.521.124.173.272.347.421.521.149.173.322.395.495.644.173.248.371.521.546.793.173.272.272.521.322.793.049.272 0 .595-.074.926-.074.33-.198.743-.446 1.281-.247.538-.521 1.096-.818 1.656-.297.559-.618 1.056-.96 1.477-.342.42-.743.741-1.137.96-.395.223-.818.37-1.256.446-.44.074-.892.099-1.394.074-.502-.025-.992-.149-1.533-.297-.542-.149-1.054-.371-1.533-.595-.372-.173-.743-.421-1.096-.743-.353-.322-.644-.669-.833-1.011-.188-.342-.302-.718-.302-1.137 0-.42.124-.856.371-1.28.248-.421.595-.856 1.011-1.281.272-.272.495-.52.669-.743.173-.224.371-.446.595-.669.224-.224.47-.446.743-.644.273-.198.546-.372.818-.495.272-.124.595-.198.96-.173.364.025.743.149 1.137.321.394.173.793.42 1.196.743.402.322.772.695 1.072 1.096.298.402.595.818.843 1.233.247.415.447.843.595 1.281.149.44.223.892.223 1.358 0 .466-.074.907-.198 1.342-.124.434-.322.856-.546 1.256-.224.396-.522.772-.842 1.096-.321.322-.668.608-1.054.842-.385.23-.793.385-1.211.446-.417.062-.844.062-1.261-.025-.416-.087-.832-.223-1.233-.37-.402-.149-.806-.322-1.211-.495-.406-.173-.806-.396-1.137-.669-.33-.272-.608-.595-.818-.942-.211-.347-.372-.718-.421-1.114-.049-.395-.025-.793.049-1.188.074-.395.173-.793.322-1.188.149-.395.37-.772.595-1.137.224-.364.495-.718.768-1.036.272-.319.595-.644.867-1.011.272-.37.521-.743.64-1.137.124-.395.173-.793.173-1.211 0-.419-.049-.832-.173-1.211z"/>
+                </svg>
+                Commander via WhatsApp
+            </button>
+        </div>
+
+        <footer>
+            <p>📍 Ouagadougou, Burkina Faso</p>
+            <p>📞 +226 54 80 64 16</p>
+        </footer>
+    </div>
+
+    <script>
+        // Menu data
+        const menuItems = [
+            { id: 1, name: 'Saucisse', price: 500, emoji: '🌭' },
+            { id: 2, name: 'Supplement Bissap', price: 200, emoji: '🍷' },
+            { id: 3, name: 'Frites', price: 1000, emoji: '🍟' },
+            { id: 4, name: 'Alloco', price: 1500, emoji: '🍌' },
+            { id: 5, name: 'Oeuf', price: 100, emoji: '🥚' },
+            { id: 6, name: 'Pain', price: 0, emoji: '🍞' },
+            { id: 7, name: 'Condiment', price: 300, emoji: '🧂' }
+        ];
+
+        let cart = {};
+
+        // Initialize the menu
+        function initMenu() {
+            const menuContainer = document.getElementById('menu');
+            menuContainer.innerHTML = menuItems.map(item => `
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h3>${item.emoji} ${item.name}</h3>
+                        <div class="item-price">${item.price === 0 ? 'OFFERT' : item.price + ' fcfa'}</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                        <span class="qty-display" id="qty-${item.id}">0</span>
+                        <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update quantity
+        function updateQty(itemId, delta) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            if (!cart[itemId]) cart[itemId] = 0;
+            
+            cart[itemId] += delta;
+            
+            if (cart[itemId] < 0) cart[itemId] = 0;
+            if (cart[itemId] === 0) delete cart[itemId];
+
+            document.getElementById(`qty-${itemId}`).textContent = cart[itemId] || 0;
+            
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            const orderBtn = document.getElementById('order-btn');
+
+            const itemsInCart = Object.keys(cart).filter(key => cart[key] > 0);
+
+            if (itemsInCart.length === 0) {
+                cartItemsEl.innerHTML = '<div class="cart-empty">Votre panier est vide</div>';
+                cartTotalEl.textContent = '0 fcfa';
+                orderBtn.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            let cartHTML = '';
+
+            itemsInCart.forEach(itemId => {
+                const item = menuItems.find(i => i.id == itemId);
+                const qty = cart[itemId];
+                const subtotal = item.price * qty;
+                total += subtotal;
+
+                cartHTML += `
+                    <div class="cart-item-row">
+                        <span class="cart-item-name">${item.emoji} ${item.name}</span>
+                        <span class="cart-item-qty">x${qty}</span>
+                        <span class="cart-item-price">${subtotal} fcfa</span>
+                        <button class="remove-btn" onclick="removeFromCart(${itemId})">×</button>
+                    </div>
+                `;
+            });
+
+            cartItemsEl.innerHTML = cartHTML;
+            cartTotalEl.textContent = total.toLocaleString() + ' fcfa';
+            orderBtn.disabled = false;
+        }
+
+        // Remove item from cart
+        function removeFromCart(itemId) {
+            delete cart[itemId];
+            document.getElementById(`qty-${itemId}`).textContent = 0;
+            updateCart();
+        }
+
+        // Order via Whats
